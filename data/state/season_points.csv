@@ -89,3 +89,12 @@ match_id,season,datetime,home_team,away_team,model_tip,model_points,always21_poi
 32324,2026,2026-11-21 17:30:00,Schalke 04,VfB Stuttgart,1-2,0,0,0.0,0,0,0,1,1-2
 32319,2026,2026-11-22 14:30:00,Augsburg,Mainz 05,1-2,0,2,0.0,0,0,0,1,1-2
 32326,2026,2026-11-22 16:30:00,Werder Bremen,Hamburger SV,2-1,2,2,2.0,0,0,1,1,2-1
+32334,2026,2026-11-27 19:30:00,Werder Bremen,Borussia M.Gladbach,2-1,0,0,0.0,0,0,0,1,2-1
+32768,2026,2026-11-28 14:30:00,FC Cologne,Elversberg,2-1,2,2,2.0,0,0,1,1,1-2
+32329,2026,2026-11-28 14:30:00,Hamburger SV,Bayern Munich,0-2,0,0,0.0,0,0,0,1,0-2
+32331,2026,2026-11-28 14:30:00,Mainz 05,Union Berlin,2-1,4,4,4.0,1,1,1,1,1-0
+32332,2026,2026-11-28 14:30:00,Paderborn,Schalke 04,1-0,2,2,2.0,0,0,1,1,1-0
+32333,2026,2026-11-28 17:30:00,VfB Stuttgart,Eintracht Frankfurt,2-1,0,0,0.0,0,0,0,1,2-1
+32328,2026,2026-11-29 14:30:00,Freiburg,RasenBallsport Leipzig,1-2,0,0,0.0,0,0,0,1,1-2
+32330,2026,2026-11-29 16:30:00,Hoffenheim,Augsburg,2-1,0,0,0.0,0,0,0,1,2-1
+32327,2026,2026-11-29 18:30:00,Borussia Dortmund,Bayer Leverkusen,2-1,0,0,0.0,0,0,0,1,2-1
