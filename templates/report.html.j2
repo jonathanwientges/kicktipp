@@ -105,8 +105,15 @@
 {% if kicktipp_code %}
 <div class="warning-banner" style="background:#f4f9f1; border-color:#9ccc8a;">
   <strong>📋 Tipp-Code für den Kicktipp-Helfer</strong>
-  <div style="margin:4px 0 6px;">Kopieren, auf kicktipp.de einloggen, die Tippabgabe öffnen und das Lesezeichen <b>Kicktipp-Helfer</b> klicken. Danach prüfen und selbst speichern.</div>
-  <div style="font-family:Menlo,Consolas,monospace; font-size:12px; word-break:break-all; user-select:all; -webkit-user-select:all; background:#fff; border:1px solid #d5e5cc; border-radius:6px; padding:8px;">{{ kicktipp_code }}</div>
+  <div style="font-family:Menlo,Consolas,monospace; font-size:12px; word-break:break-all; user-select:all; -webkit-user-select:all; background:#fff; border:1px solid #d5e5cc; border-radius:6px; padding:8px; margin:6px 0;">{{ kicktipp_code }}</div>
+  <ol style="margin:6px 0 4px 18px; padding:0;">
+    <li>Code oben komplett kopieren (dreimal hineinklicken markiert ihn ganz, dann <b>⌘C</b>).</li>
+    <li>Am Mac auf kicktipp.de einloggen und die <b>Tippabgabe</b> öffnen.</li>
+    <li>Lesezeichenleiste einblenden mit <b>⌘⇧B</b> (Chrome &amp; Safari) und auf <b>Kicktipp-Helfer</b> klicken. Falls gefragt: Zugriff auf die Zwischenablage erlauben oder den Code einfügen.</li>
+    <li>Prüfen: <span style="background:#d4f7d4;">grün</span> = eingetragen, <span style="background:#fde2e2;">rot</span> = nicht zugeordnet (selbst tippen).</li>
+    <li>Selbst auf <b>Tipps speichern</b> klicken. Der Helfer speichert nie.</li>
+  </ol>
+  <div style="font-size:13px; color:#5a6472;">Neuerer Bericht (z.&nbsp;B. Freitag nach Dienstag)? Einfach dessen Code nehmen: Er überschreibt alle noch offenen Spiele, auch eigene Änderungen. Angepfiffene Spiele bleiben unverändert.</div>
 </div>
 {% endif %}
 
