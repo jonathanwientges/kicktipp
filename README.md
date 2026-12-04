@@ -44,6 +44,11 @@ src/
   predict.py                        Weekly prediction entrypoint
   report.py + templates/report.html.j2   Self-contained HTML report
   notify.py                                Gmail SMTP delivery
+  kicktipp_submit.py   Auto-submit (blocked since Kicktipp's login bot check)
+  kicktipp_fill.py     Tipp-Code for the Kicktipp-Helfer bookmarklet
+tools/kicktipp_helper/
+  bookmarklet.js   Readable bookmarklet source
+  install.html     Generated install page (`python -m src.kicktipp_fill --install`)
   results_refresh.py                        Post-matchday scoring
 .github/workflows/
   bootstrap.yml    workflow_dispatch only -- run once
@@ -55,6 +60,31 @@ data/
   state/            Tuned params, lambda table cache, drift hashes
   reports/           Rendered HTML archive
 ```
+
+## Entering tips: the Kicktipp-Helfer
+
+Until late Nov 2026 the weekly run logged in to kicktipp.de and entered the
+tips itself (`src/kicktipp_submit.py`). Kicktipp then added a Cloudflare
+Turnstile bot check to its login form, meant to keep automated clients out,
+so that no longer works and we don't try to get around it. The run still
+tries once and, if the check is there, says so in the report without
+raising a data-quality warning.
+
+Tips are now entered semi-automatically, with you doing the login and the save:
+
+1. Once: open `tools/kicktipp_helper/install.html` in a browser and drag the
+   **Kicktipp-Helfer** button to the bookmarks bar.
+2. Each week: copy the **Tipp-Code** (`KT1:…`) from the report, log in to
+   kicktipp.de, open the Tippabgabe page and click the bookmark. It fills
+   every row whose two teams match a tip (green), skips started games, and
+   leaves rows it can't match untouched (red).
+3. Check the form and press Kicktipp's own **Tipps speichern**. The helper
+   never submits.
+
+Bookkeeping: matches from `config.KICKTIPP_MANUAL_FROM` on count as
+entered (the log can't see manual entry). After changing
+`bookmarklet.js`, rebuild `install.html` (a test fails if it is stale) and
+re-install the bookmark.
 
 ## Performance design: the lambda table
 

@@ -148,3 +148,19 @@ def test_report_counts_points_not_earned():
     md = report.matchday_points(sp)
     assert md["entered_points"].sum() == 4
     assert md["model_points"].sum() == 8
+
+
+def test_manual_period_counts_as_submitted(tmp_path):
+    import pandas as pd
+    sp = pd.DataFrame({
+        "datetime": ["2026-11-28 14:30:00", "2026-12-05 14:30:00"],
+        "home_team": ["Hamburger SV", "Werder Bremen"],
+        "away_team": ["Bayern Munich", "Hamburger SV"],
+    })
+    out = tip_log.annotate(sp, path=str(tmp_path / "none.csv"),
+                           log_start="2026-11-02", manual_from="2026-12-01")
+    assert out["tip_submitted"].tolist() == [0, 1]
+    assert out["submitted_tip"].tolist() == ["", ""]
+    out = tip_log.annotate(sp, path=str(tmp_path / "none.csv"),
+                           log_start="2026-11-02", manual_from=None)
+    assert out["tip_submitted"].tolist() == [0, 0]

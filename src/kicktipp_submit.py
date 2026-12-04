@@ -74,6 +74,12 @@ class KicktippSubmitError(Exception):
     changed markup, unmapped team). Surfaced as a report warning."""
 
 
+class KicktippLoginBlocked(KicktippSubmitError):
+    """Kicktipp's login form demands a human bot check (Cloudflare
+    Turnstile). Expected since late Nov 2026, not a malfunction: the report
+    carries a Tipp-Code for manual entry instead (src/kicktipp_fill.py)."""
+
+
 class KicktippNotConfigured(Exception):
     """Credentials absent -- auto-submit is simply not set up yet. Not an
     error; the caller logs it quietly and moves on."""
@@ -109,12 +115,24 @@ def _login(session, user, password):
             resp.raise_for_status()
             if session.cookies.get("login"):
                 return
+            if "cf-turnstile" in resp.text:
+                # Since ~Nov 2026 the login form carries a Cloudflare
+                # Turnstile check meant to keep automated clients out.
+                # Retrying cannot help, and we do not try to get around it.
+                raise KicktippLoginBlocked(
+                    "Kicktipp login requires a Cloudflare Turnstile bot "
+                    "check, so the tips were not entered automatically. "
+                    "Enter them with the Tipp-Code below and the "
+                    "Kicktipp-Helfer bookmarklet."
+                )
             last_err = RuntimeError(
                 "login POST returned {0} but no 'login' cookie was set "
                 "(bad credentials, or social-login-only account).".format(
                     resp.status_code
                 )
             )
+        except KicktippSubmitError:
+            raise
         except Exception as exc:  # noqa: BLE001 - deliberate broad retry
             last_err = exc
         if attempt < MAX_ATTEMPTS:

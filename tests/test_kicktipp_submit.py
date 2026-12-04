@@ -440,3 +440,31 @@ def test_summary_lines_distinguishes_fills_from_overwrites():
     assert "Placed: A vs B -> 2:1" in text
     assert "Overwrote: C vs D: 1:1 -> 0:2" in text
     assert "already the model tip" in text
+
+
+def test_login_turnstile_fails_fast_with_clear_message(monkeypatch):
+    """Kicktipp's login form now carries a Cloudflare Turnstile check:
+    report that plainly and don't burn retries on it."""
+    import pytest
+    from src import kicktipp_submit as ks
+
+    calls = []
+
+    class _Resp:
+        status_code = 200
+        text = '<form id="loginForm"><div class="cf-turnstile"></div></form>'
+
+        def raise_for_status(self):
+            pass
+
+    class _Sess:
+        cookies = {}
+
+        def post(self, *a, **k):
+            calls.append(1)
+            return _Resp()
+
+    monkeypatch.setattr(ks.time, "sleep", lambda s: None)
+    with pytest.raises(ks.KicktippSubmitError, match="Turnstile"):
+        ks._login(_Sess(), "u", "p")
+    assert len(calls) == 1

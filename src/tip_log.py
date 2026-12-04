@@ -22,6 +22,10 @@ They are taken as submitted (tip_submitted = 1, submitted_tip = ""): the
 weekly runs before the outage all succeeded, and the only matchday known to
 be missed (9, 6-8 Nov 2026) lies after the cutoff, so it is marked 0 by the
 missing log entries.
+
+Matches from config.KICKTIPP_MANUAL_FROM on are entered by hand (Kicktipp's
+login now has a human bot check, see src/kicktipp_fill.py). The log cannot
+see that, so without a log entry they count as submitted, tip unknown.
 """
 import os
 
@@ -68,7 +72,10 @@ def append(summary, match_contexts, run_at_utc=None, path=None):
     return len(rows)
 
 
-def annotate(season_points, path=None, log_start=None):
+_DEFAULT = object()
+
+
+def annotate(season_points, path=None, log_start=None, manual_from=_DEFAULT):
     """Return season_points with tip_submitted / submitted_tip (re)computed
     for every row from the log. Idempotent -- safe to run every refresh.
 
@@ -82,6 +89,9 @@ def annotate(season_points, path=None, log_start=None):
         return df
 
     log_start = pd.Timestamp(log_start or config.KICKTIPP_LOG_START)
+    if manual_from is _DEFAULT:
+        manual_from = getattr(config, "KICKTIPP_MANUAL_FROM", None)
+    manual_from = pd.Timestamp(manual_from) if manual_from else None
     log = _load(path)
     if len(log):
         log = log[log["committed"].astype(int) == 1].copy()
@@ -101,6 +111,10 @@ def annotate(season_points, path=None, log_start=None):
         if len(hit):
             flags.append(1)
             tips.append(str(hit.sort_values("run_at_utc").iloc[-1]["tip"]))
+        elif manual_from is not None and kickoff >= manual_from:
+            # entered by hand via the Kicktipp-Helfer; not observable here
+            flags.append(1)
+            tips.append("")
         else:
             flags.append(0)
             tips.append("")

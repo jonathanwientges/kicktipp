@@ -30,6 +30,7 @@ from src import (
     crosswalk,
     dixon_coles as dc,
     features,
+    kicktipp_fill,
     kicktipp_submit,
     market,
     notify,
@@ -740,6 +741,11 @@ def main():
             _log("Logged {0} Kicktipp entr(y/ies) to {1}".format(n, tip_log.LOG_PATH))
     except kicktipp_submit.KicktippNotConfigured as exc:
         _log("Kicktipp auto-submit not configured: {0}".format(exc))
+    except kicktipp_submit.KicktippLoginBlocked as exc:
+        # Expected since Kicktipp added a human bot check to its login:
+        # not a data-quality warning, the Tipp-Code covers manual entry.
+        _log(str(exc))
+        kicktipp_lines = [str(exc)]
     except kicktipp_submit.KicktippSubmitError as exc:
         msg = "Kicktipp auto-submit failed (report unaffected): {0}".format(exc)
         _log(msg)
@@ -759,6 +765,7 @@ def main():
         "season_stats": season_stats,
         "tuned_params": tuned,
         "kicktipp_lines": kicktipp_lines,
+        "kicktipp_code": kicktipp_fill.build_code(match_contexts, matchday_number),
     }
 
     out_path = os.path.join(

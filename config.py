@@ -194,6 +194,15 @@ KICKTIPP_FILL_BLANKS_ONLY = False
 # is marked not-submitted.
 KICKTIPP_LOG_START = "2026-11-02 00:00:00"
 
+# From this (UTC) instant on, tips are entered by hand with the
+# Kicktipp-Helfer bookmarklet (src/kicktipp_fill.py): the Kicktipp login
+# gained a Cloudflare Turnstile bot check after the last successful live
+# run on 24 Nov 2026. The log cannot see manual entry, so a match kicking
+# off after this point counts as submitted (submitted_tip unknown, like
+# the pre-log period) unless the log says otherwise. Set to None to go
+# back to "log or it didn't happen".
+KICKTIPP_MANUAL_FROM = "2026-12-01 00:00:00"
+
 # Kicktipp shows German short team names in the bet form; the model
 # works in football-data.co.uk names. This maps the Kicktipp display
 # name (as seen in the form's row cells) -> football-data name. Mirrors

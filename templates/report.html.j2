@@ -102,6 +102,14 @@
 </div>
 {% endif %}
 
+{% if kicktipp_code %}
+<div class="warning-banner" style="background:#f4f9f1; border-color:#9ccc8a;">
+  <strong>📋 Tipp-Code für den Kicktipp-Helfer</strong>
+  <div style="margin:4px 0 6px;">Kopieren, auf kicktipp.de einloggen, die Tippabgabe öffnen und das Lesezeichen <b>Kicktipp-Helfer</b> klicken. Danach prüfen und selbst speichern.</div>
+  <div style="font-family:Menlo,Consolas,monospace; font-size:12px; word-break:break-all; user-select:all; -webkit-user-select:all; background:#fff; border:1px solid #d5e5cc; border-radius:6px; padding:8px;">{{ kicktipp_code }}</div>
+</div>
+{% endif %}
+
 <h2 class="section-title">Tip summary</h2>
 <table class="tip-summary">
   <thead>

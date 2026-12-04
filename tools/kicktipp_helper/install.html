@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kicktipp-Helfer installieren</title>
+<style>
+  body { font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+         max-width: 640px; margin: 40px auto; padding: 0 20px; color: #1a202c; }
+  .bm { display: inline-block; padding: 10px 18px; background: #185FA5; color: #fff;
+        border-radius: 8px; text-decoration: none; font-weight: 600; cursor: grab; }
+  ol li { margin-bottom: 8px; }
+  code { background: #f1f3f5; padding: 1px 5px; border-radius: 4px; }
+  .note { color: #5a6472; font-size: 14px; }
+</style>
+</head>
+<body>
+<h1>Kicktipp-Helfer</h1>
+<p>Füllt die Tipps des Modells in das Kicktipp-Formular ein. Speichern musst du
+selbst &ndash; der Helfer schickt nichts ab.</p>
+
+<h2>Einmalig installieren</h2>
+<p>Ziehe diesen Button in die Lesezeichenleiste:</p>
+<p><a class="bm" href="javascript:(function () { var FIELD = /^spieltippForms\[([^\]]+)\]\.(heimTipp|gastTipp)$/; var NOISE = /\b(?:1\.?\s*)?(?:FC|FSV|VfL|VfB|TSG|SV|SC|SpVgg|Borussia|Bor\.?|Eintracht|1899|1846|1900|1907|18\d{2}|19\d{2}|0[4-9]|[4-9]\d)\b/gi; function norm(n) { var s = (n || %22%22).replace(/\s*\([HA]\)\s*$/, %22%22).trim(); s = s.replace(NOISE, %22 %22); s = s.replace(/[.\-]/g, %22 %22); return s.replace(/\s+/g, %22 %22).trim().toLowerCase(); } function cellText(c) { return (c.textContent || %22%22).replace(/\s+/g, %22 %22).trim(); } var rows = []; var trs = document.querySelectorAll(%22tr%22); for (var i = 0; i %3C trs.length; i++) { var tr = trs[i]; var heim = null, gast = null; var ins = tr.querySelectorAll(%22input%22); for (var j = 0; j %3C ins.length; j++) { var m = FIELD.exec(ins[j].name || %22%22); if (m &amp;&amp; m[2] === %22heimTipp%22) { heim = ins[j]; } if (m &amp;&amp; m[2] === %22gastTipp%22) { gast = ins[j]; } } if (!heim || !gast) { continue; } var names = []; var cells = tr.querySelectorAll(%22td,th%22); for (var k = 0; k %3C cells.length; k++) { if (cells[k].querySelector(%22input%22)) { continue; } var t = cellText(cells[k]); if (!t || /^[\d.:,\s\/\-]+$/.test(t)) { continue; } names.push(t); } rows.push({ tr: tr, heim: heim, gast: gast, names: names }); } if (!rows.length) { alert(%22Kicktipp-Helfer: Keine Tippfelder gefunden. Bitte eingeloggt die Seite \u201eTippabgabe\u201c deiner Tipprunde \u00f6ffnen und dann erneut klicken.%22); return; } function decode(b64) { b64 = b64.replace(/-/g, %22+%22).replace(/_/g, %22/%22); while (b64.length %25 4) { b64 += %22=%22; } var bin = atob(b64); var bytes = new Uint8Array(bin.length); for (var i = 0; i %3C bin.length; i++) { bytes[i] = bin.charCodeAt(i); } return JSON.parse(new TextDecoder(%22utf-8%22).decode(bytes)); } function setVal(el, v) { el.value = String(v); el.dispatchEvent(new Event(%22input%22, { bubbles: true })); el.dispatchEvent(new Event(%22change%22, { bubbles: true })); el.style.background = %22%23d4f7d4%22; } function banner(html) { var old = document.getElementById(%22kt-helfer-banner%22); if (old) { old.parentNode.removeChild(old); } var d = document.createElement(%22div%22); d.id = %22kt-helfer-banner%22; d.style.cssText = %22position:fixed;top:0;left:0;right:0;z-index:2147483647;background:%23185FA5;color:%23fff;font:15px/1.45 -apple-system,BlinkMacSystemFont,sans-serif;padding:12px 44px 12px 16px;box-shadow:0 2px 8px rgba(0,0,0,.3)%22; d.innerHTML = html; var x = document.createElement(%22span%22); x.textContent = %22\u00d7%22; x.style.cssText = %22position:absolute;right:16px;top:8px;font-size:24px;cursor:pointer%22; x.onclick = function () { d.parentNode.removeChild(d); }; d.appendChild(x); document.body.appendChild(d); } function fill(code) { var m = String(code || %22%22).replace(/\s+/g, %22%22).match(/KT1:([A-Za-z0-9_\-]+)/); if (!m) { alert(%22Kicktipp-Helfer: Das ist kein Tipp-Code (er beginnt mit KT1:).%22); return; } var data; try { data = decode(m[1]); } catch (e) { alert(%22Kicktipp-Helfer: Der Tipp-Code ist unvollst\u00e4ndig oder besch\u00e4digt. Bitte neu kopieren.%22); return; } var used = {}, filled = 0, locked = 0, unmatched = 0; for (var i = 0; i %3C rows.length; i++) { var r = rows[i]; r.tr.style.background = %22%22; var hit = -1; if (r.names.length %3E= 2) { var h = norm(r.names[0]), a = norm(r.names[1]); for (var j = 0; j %3C data.tips.length; j++) { var tp = data.tips[j]; if (data.teams[tp[0]].indexOf(h) %3E= 0 &amp;&amp; data.teams[tp[1]].indexOf(a) %3E= 0) { hit = j; break; } } } if (hit %3C 0) { unmatched++; r.tr.style.background = %22%23fde2e2%22; continue; } used[hit] = true; if (r.heim.disabled || r.heim.readOnly || r.gast.disabled || r.gast.readOnly) { locked++; continue; } setVal(r.heim, data.tips[hit][2]); setVal(r.gast, data.tips[hit][3]); filled++; } var spare = 0; for (var s = 0; s %3C data.tips.length; s++) { if (!used[s]) { spare++; } } var msg = %22%3Cb%3EKicktipp-Helfer%22 + (data.md ? %22 &amp;middot; Spieltag %22 + data.md : %22%22) + %22:%3C/b%3E %22 + filled + %22 Tipp(s) eingetragen.%22; if (locked) { msg += %22 %22 + locked + %22 Spiel(e) bereits gesperrt.%22; } if (unmatched) { msg += %22 %3Cb%3E%22 + unmatched + %22 Spiel(e) nicht zugeordnet%3C/b%3E (rot, unver\u00e4ndert).%22; } if (spare) { msg += %22 %22 + spare + %22 Tipp(s) aus dem Code passen zu keinem Spiel auf dieser Seite (anderer Spieltag?).%22; } msg += %22%3Cbr%3EBitte pr\u00fcfen und dann selbst auf %3Cb%3ETipps speichern%3C/b%3E klicken.%22; banner(msg); } function ask() { var c = prompt(%22Kicktipp-Helfer: Tipp-Code aus dem Wochenbericht einf\u00fcgen (beginnt mit KT1:)%22); if (c) { fill(c); } } if (navigator.clipboard &amp;&amp; navigator.clipboard.readText) { navigator.clipboard.readText().then(function (t) { if (/KT1:/.test(t || %22%22)) { fill(t); } else { ask(); } }, ask); } else { ask(); } })();">Kicktipp-Helfer</a></p>
+<p class="note">Falls Ziehen nicht geht (z.&nbsp;B. am Handy): Rechtsklick &rarr;
+Link-Adresse kopieren, ein beliebiges Lesezeichen anlegen und dessen URL durch
+den kopierten Text ersetzen.</p>
+
+<h2>Jede Woche</h2>
+<ol>
+  <li>Im Wochenbericht den <b>Tipp-Code</b> (beginnt mit <code>KT1:</code>) kopieren.</li>
+  <li>Auf kicktipp.de normal einloggen und
+      <code>kicktipp.de/buli-challenge/tippabgabe</code> öffnen.</li>
+  <li>Auf das Lesezeichen <b>Kicktipp-Helfer</b> klicken. Er liest den Code aus der
+      Zwischenablage (oder fragt danach) und füllt die Felder aus:
+      <span style="background:#d4f7d4">grün</span> = eingetragen,
+      <span style="background:#fde2e2">rot</span> = Spiel nicht zugeordnet, Feld unverändert.</li>
+  <li>Prüfen und auf Kicktipps eigenen Button <b>Tipps speichern</b> klicken.</li>
+</ol>
+<p class="note">Gesperrte Spiele (bereits angepfiffen) werden übersprungen. Bestehende
+Tipps werden mit dem aktuellen Modell-Tipp überschrieben.</p>
+</body>
+</html>
