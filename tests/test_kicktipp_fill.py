@@ -60,3 +60,11 @@ def test_bookmarklet_href_is_one_line_and_ascii():
     assert href.startswith("javascript:(function")
     assert "\n" not in href
     href.encode("ascii")
+
+
+def test_tippabgabe_url_carries_code_in_fragment():
+    code = kf.build_code([_ctx("Hamburg", "Bayern Munich", 0, 2)], matchday=1)
+    url = kf.tippabgabe_url(code)
+    assert url == "{0}/{1}/tippabgabe#{2}".format(
+        config.KICKTIPP_BASE, config.KICKTIPP_COMMUNITY, code)
+    assert kf.tippabgabe_url("") == ""

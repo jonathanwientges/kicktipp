@@ -6,7 +6,8 @@ check meant to keep automated clients out, so src/kicktipp_submit.py can no
 longer log in. We do not try to get around that. Instead the human stays in
 the loop:
 
-  1. The weekly report shows a "Tipp-Code" (this module, build_code()).
+  1. The weekly report shows a "Tipp-Code" (this module, build_code()) and
+     a link to the Tippabgabe page that carries it (tippabgabe_url()).
   2. The user copies it, logs in to kicktipp.de themselves and opens the
      Tippabgabe page.
   3. One click on the "Kicktipp-Helfer" bookmarklet
@@ -92,6 +93,18 @@ def build_code(match_contexts, matchday=None):
     return CODE_PREFIX + b64
 
 
+def tippabgabe_url(code):
+    """Link to the community's Tippabgabe page with the code in the URL
+    fragment. Browsers never send the fragment to the server; the
+    bookmarklet reads it from location.hash, so on a phone no copy & paste
+    is needed. "" when there is no code."""
+    if not code:
+        return ""
+    return "{0}/{1}/tippabgabe#{2}".format(
+        config.KICKTIPP_BASE, config.KICKTIPP_COMMUNITY, code
+    )
+
+
 def parse_code(code):
     """Inverse of build_code (used by tests and for debugging)."""
     code = code.strip()
@@ -161,19 +174,35 @@ selbst &ndash; der Helfer schickt nichts ab.</p>
 Link-Adresse kopieren, ein beliebiges Lesezeichen anlegen und dessen URL durch
 den kopierten Text ersetzen.</p>
 
+<h2>iPhone (Safari)</h2>
+<p><b>Mit Safari am Mac und iCloud:</b> Liegt das Lesezeichen in der Favoritenleiste von
+Safari am Mac, erscheint es automatisch auch auf dem iPhone (Einstellungen &rarr; dein
+Name &rarr; iCloud &rarr; Safari muss an sein). Fertig.</p>
+<p><b>Sonst, einmalig:</b></p>
+<ol>
+  <li>iPhone, Safari: irgendeine Seite öffnen, <b>Teilen</b> &rarr; <b>Zu Favoriten hinzufügen</b>,
+      Name <b>Kicktipp-Helfer</b>.</li>
+  <li>Mac: Rechtsklick auf den blauen Button oben &rarr; <b>Link-Adresse kopieren</b>
+      (mit gleicher Apple-ID landet das per Universeller Zwischenablage auch auf dem iPhone;
+      sonst die Adresse z.&nbsp;B. per Notiz an dich selbst schicken).</li>
+  <li>iPhone, Safari: Lesezeichen-Symbol &rarr; <b>Favoriten</b> &rarr; <b>Bearbeiten</b> &rarr;
+      <b>Kicktipp-Helfer</b> antippen, die Adresse löschen, den kopierten Text einfügen, <b>Fertig</b>.</li>
+</ol>
+
 <h2>Jede Woche</h2>
 <ol>
-  <li>Im Wochenbericht den <b>Tipp-Code</b> (beginnt mit <code>KT1:</code>) kopieren.</li>
-  <li>Auf kicktipp.de normal einloggen und
-      <code>kicktipp.de/__COMMUNITY__/tippabgabe</code> öffnen.</li>
-  <li>Auf das Lesezeichen <b>Kicktipp-Helfer</b> klicken. Er liest den Code aus der
-      Zwischenablage (oder fragt danach) und füllt die Felder aus:
+  <li>Auf kicktipp.de eingeloggt sein (einmalig mit &bdquo;Angemeldet bleiben&ldquo;).</li>
+  <li>Im Wochenbericht auf <b>Tippabgabe mit Tipps öffnen</b> tippen.</li>
+  <li>Lesezeichen <b>Kicktipp-Helfer</b> öffnen &ndash; Mac: Lesezeichenleiste (<code>⌘⇧B</code>);
+      iPhone: Adressleiste antippen, unter Favoriten antippen.
       <span style="background:#d4f7d4">grün</span> = eingetragen,
       <span style="background:#fde2e2">rot</span> = Spiel nicht zugeordnet, Feld unverändert.</li>
-  <li>Prüfen und auf Kicktipps eigenen Button <b>Tipps speichern</b> klicken.</li>
+  <li>Prüfen und auf Kicktipps eigenen Button <b>Tipps speichern</b> tippen.</li>
 </ol>
-<p class="note">Gesperrte Spiele (bereits angepfiffen) werden übersprungen. Bestehende
-Tipps werden mit dem aktuellen Modell-Tipp überschrieben.</p>
+<p class="note">Ohne Button geht es auch: Tipp-Code (beginnt mit <code>KT1:</code>) aus dem Bericht
+kopieren, <code>kicktipp.de/__COMMUNITY__/tippabgabe</code> öffnen, Lesezeichen anklicken.
+Gesperrte Spiele (bereits angepfiffen) werden übersprungen. Bestehende Tipps werden mit dem
+aktuellen Modell-Tipp überschrieben.</p>
 </body>
 </html>
 """

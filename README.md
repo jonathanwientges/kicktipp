@@ -74,8 +74,12 @@ Tips are now entered semi-automatically, with you doing the login and the save:
 
 1. Once: open `tools/kicktipp_helper/install.html` in a browser and drag the
    **Kicktipp-Helfer** button to the bookmarks bar.
-2. Each week: copy the **Tipp-Code** (`KT1:…`) from the report, log in to
-   kicktipp.de, open the Tippabgabe page and click the bookmark. It fills
+   On an iPhone the bookmark comes along via iCloud Safari sync, or is added
+   by hand (steps on the install page).
+2. Each week: tap **Tippabgabe mit Tipps öffnen** in the report (the link
+   carries the code in its `#` fragment, which never reaches Kicktipp's
+   server), then open the bookmark. Copying the **Tipp-Code** (`KT1:…`) by
+   hand still works as a fallback, even as part of a whole copied e-mail. It fills
    every row whose two teams match a tip (green), skips started games, and
    leaves rows it can't match untouched (red).
 3. Check the form and press Kicktipp's own **Tipps speichern**. The helper

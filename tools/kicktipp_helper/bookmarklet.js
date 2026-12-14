@@ -74,11 +74,24 @@ function banner(html) {
   d.appendChild(x);
   document.body.appendChild(d);
 }
-function fill(code) {
-  var m = String(code || "").replace(/\s+/g, "").match(/KT1:([A-Za-z0-9_\-]+)/);
-  if (!m) { alert("Kicktipp-Helfer: Das ist kein Tipp-Code (er beginnt mit KT1:)."); return; }
-  var data;
-  try { data = decode(m[1]); } catch (e) { alert("Kicktipp-Helfer: Der Tipp-Code ist unvollst\u00e4ndig oder besch\u00e4digt. Bitte neu kopieren."); return; }
+// Finds the code anywhere in a text: a lone code, a whole copied e-mail,
+// or the #KT1:... fragment of the report's link (maybe percent-encoded).
+function parse(text) {
+  var t = String(text || "");
+  try { t = decodeURIComponent(t); } catch (e) { t = String(text || ""); }
+  var cands = [t, t.replace(/\s+/g, "")];
+  for (var i = 0; i < cands.length; i++) {
+    var m = cands[i].match(/KT1:([A-Za-z0-9_\-]+)/);
+    if (m) {
+      try { return decode(m[1]); } catch (e) { continue; }
+    }
+  }
+  return null;
+}
+function fill(text) {
+  if (!/KT1/.test(String(text || ""))) { alert("Kicktipp-Helfer: Das ist kein Tipp-Code (er beginnt mit KT1:)."); return; }
+  var data = parse(text);
+  if (!data) { alert("Kicktipp-Helfer: Der Tipp-Code ist unvollst\u00e4ndig oder besch\u00e4digt. Bitte neu kopieren."); return; }
   var used = {}, filled = 0, locked = 0, unmatched = 0;
   for (var i = 0; i < rows.length; i++) {
     var r = rows[i];
@@ -111,7 +124,11 @@ function ask() {
   var c = prompt("Kicktipp-Helfer: Tipp-Code aus dem Wochenbericht einf\u00fcgen (beginnt mit KT1:)");
   if (c) { fill(c); }
 }
-if (navigator.clipboard && navigator.clipboard.readText) {
+// 1st choice: the report's "Tippabgabe mit Tipps oeffnen" link carries the
+// code in the URL fragment (never sent to Kicktipp's server).
+if (/KT1/.test(location.hash) && parse(location.hash)) {
+  fill(location.hash);
+} else if (navigator.clipboard && navigator.clipboard.readText) {
   navigator.clipboard.readText().then(function (t) {
     if (/KT1:/.test(t || "")) { fill(t); } else { ask(); }
   }, ask);

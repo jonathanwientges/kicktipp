@@ -752,6 +752,7 @@ def main():
         kicktipp_lines = [msg]
         warnings.append(msg)
 
+    kicktipp_code = kicktipp_fill.build_code(match_contexts, matchday_number)
     context = {
         "matchday_number": matchday_number,
         "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
@@ -765,7 +766,8 @@ def main():
         "season_stats": season_stats,
         "tuned_params": tuned,
         "kicktipp_lines": kicktipp_lines,
-        "kicktipp_code": kicktipp_fill.build_code(match_contexts, matchday_number),
+        "kicktipp_code": kicktipp_code,
+        "kicktipp_link": kicktipp_fill.tippabgabe_url(kicktipp_code),
     }
 
     out_path = os.path.join(
