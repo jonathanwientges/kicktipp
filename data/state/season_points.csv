@@ -98,3 +98,21 @@ match_id,season,datetime,home_team,away_team,model_tip,model_points,always21_poi
 32328,2026,2026-11-29 14:30:00,Freiburg,RasenBallsport Leipzig,1-2,0,0,0.0,0,0,0,1,1-2
 32330,2026,2026-11-29 16:30:00,Hoffenheim,Augsburg,2-1,0,0,0.0,0,0,0,1,2-1
 32327,2026,2026-11-29 18:30:00,Borussia Dortmund,Bayer Leverkusen,2-1,0,0,0.0,0,0,0,1,2-1
+32769,2026,2026-12-05 14:30:00,Elversberg,VfB Stuttgart,1-2,0,2,0.0,0,0,0,1,
+32337,2026,2026-12-05 14:30:00,Eintracht Frankfurt,Werder Bremen,2-1,4,4,4.0,1,1,1,1,
+32341,2026,2026-12-05 14:30:00,Union Berlin,Hamburger SV,2-1,0,0,0.0,0,0,0,1,
+32339,2026,2026-12-05 14:30:00,RasenBallsport Leipzig,Mainz 05,2-1,0,0,0.0,0,0,0,1,
+32340,2026,2026-12-05 14:30:00,Schalke 04,Borussia Dortmund,1-2,3,0,3.0,0,1,1,1,
+32338,2026,2026-12-05 14:30:00,Freiburg,Hoffenheim,2-1,0,0,0.0,0,0,0,1,
+32342,2026,2026-12-05 14:30:00,Augsburg,FC Cologne,2-1,2,2,2.0,0,0,1,1,
+32336,2026,2026-12-05 14:30:00,Bayern Munich,Paderborn,3-1,2,3,2.0,0,0,1,1,
+32335,2026,2026-12-05 14:30:00,Bayer Leverkusen,Borussia M.Gladbach,2-0,3,2,3.0,0,1,1,1,
+32344,2026,2026-12-12 14:30:00,Borussia Dortmund,Augsburg,2-1,2,2,2.0,0,0,1,1,
+32346,2026,2026-12-12 14:30:00,Hamburger SV,Schalke 04,2-1,0,0,0.0,0,0,0,1,
+32345,2026,2026-12-12 14:30:00,FC Cologne,RasenBallsport Leipzig,1-2,0,2,0.0,0,0,0,1,
+32770,2026,2026-12-12 14:30:00,Paderborn,Elversberg,2-1,0,0,0.0,0,0,0,1,
+32349,2026,2026-12-12 14:30:00,VfB Stuttgart,Union Berlin,2-1,4,4,4.0,1,1,1,1,
+32348,2026,2026-12-12 14:30:00,Mainz 05,Freiburg,2-1,0,0,0.0,0,0,0,1,
+32343,2026,2026-12-12 14:30:00,Borussia M.Gladbach,Eintracht Frankfurt,1-2,0,0,0.0,0,0,0,1,
+32347,2026,2026-12-12 14:30:00,Hoffenheim,Bayern Munich,1-2,0,2,0.0,0,0,0,1,
+32350,2026,2026-12-12 14:30:00,Werder Bremen,Bayer Leverkusen,1-2,2,0,2.0,0,0,1,1,
